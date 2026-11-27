@@ -41,6 +41,12 @@ target_include_directories(${LIBRARY_NAME} PUBLIC ${INCLUDE_DIR})
 target_link_libraries(${LIBRARY_NAME} PUBLIC Boost::headers Threads::Threads)
 #target_link_libraries(${LIBRARY_NAME} PUBLIC cxx_setup Boost::headers Threads::Threads)
 
+option(BUILD_BoostSocketWrappers_TESTS "Build the tests, which need GoogleTest" OFF)
+if(BUILD_BoostSocketWrappers_TESTS)
+    enable_testing()
+    add_subdirectory(tests)
+endif()
+
 # Installed only when built on its own, not into the install of a project that fetches it
 if(CMAKE_SOURCE_DIR STREQUAL PROJECT_SOURCE_DIR)
     install(TARGETS ${LIBRARY_NAME})

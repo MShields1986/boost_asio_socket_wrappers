@@ -90,3 +90,12 @@ To receive into your own buffer, pass it instead of a size, and the number of by
 std::vector<int32_t> samples(64);
 std::optional<size_t> bytes = udp_client.receive(boost::asio::buffer(samples));
 ```
+
+# Tests
+The tests use GoogleTest (`libgtest-dev` on Ubuntu), and GitHub Actions runs them on every push on Ubuntu 20.04 to 26.04, and under the address, undefined behaviour and thread sanitizers. To run them locally:
+```bash
+cmake -B build -DBUILD_BoostSocketWrappers_TESTS=ON
+cmake --build build
+cd build && ctest --output-on-failure
+```
+Add `-DCMAKE_CXX_FLAGS=-fsanitize=thread` to the first command to run them under a sanitizer.
