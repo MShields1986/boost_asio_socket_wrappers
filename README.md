@@ -2,14 +2,14 @@
 Simple wrapper classes around common Boost ASIO socket interfaces.
 
 # Including in an External Project
-Use the inclusions below in your CMakeLists.txt to have CMake fetch and build the library for you.
+Use the inclusions below in your CMakeLists.txt to have CMake fetch and build the library for you. Pin a release, as peak_micropulse_driver and eddyfi_ectane_ros do, so the build cannot change underneath your project.
 
 ```cmake
 include(FetchContent)
 FetchContent_Declare(
   simple_boost_asio_sockets
   GIT_REPOSITORY https://github.com/MShields1986/boost_asio_socket_wrappers
-  GIT_TAG        main
+  GIT_TAG        v0.1.0
 )
 FetchContent_MakeAvailable(simple_boost_asio_sockets)
 ```
