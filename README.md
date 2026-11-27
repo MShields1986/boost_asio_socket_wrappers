@@ -75,10 +75,18 @@ tcp_client.stopIoThread();
 ```cpp
 #include <BoostSocketWrappers/udp_client_boost.h>
 
-BoostSocketWrappers::UdpClientBoost udp_client;
+BoostSocketWrappers::UdpClientBoost udp_client("192.1.1.10", 1111);
 
 size_t buffer_size(256);
 
-udp_client("192.1.1.10", 1111);
-std::vector<unsigned char> response = udp_client.receive(buffer_size);
+// Blocks until a datagram arrives, truncated to buffer_size bytes
+std::optional<std::vector<unsigned char>> datagram = udp_client.receive(buffer_size);
+```
+
+`receive` returns `std::nullopt` if `udp_client.cancel()` is called from another thread, so a thread blocked waiting for data can be stopped. If no receive is waiting, the next one returns `std::nullopt` straight away. It throws `boost::system::system_error` on a socket error.
+
+To receive into your own buffer, pass it instead of a size, and the number of bytes received is returned:
+```cpp
+std::vector<int32_t> samples(64);
+std::optional<size_t> bytes = udp_client.receive(boost::asio::buffer(samples));
 ```

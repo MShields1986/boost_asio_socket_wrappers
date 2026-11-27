@@ -22,7 +22,7 @@ void TcpClientBoost::setup(const std::string& ip_address, const int& port) {
 
     ip_address_ = ip_address;
     port_ = port;
-    remote_endpoint_ = tcp::endpoint(address::from_string(ip_address_), port_);
+    remote_endpoint_ = tcp::endpoint(make_address(ip_address_), port_);
 }
 
 
