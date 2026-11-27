@@ -1,3 +1,5 @@
+[![Tests](https://github.com/MShields1986/boost_asio_socket_wrappers/actions/workflows/tests.yml/badge.svg)](https://github.com/MShields1986/boost_asio_socket_wrappers/actions/workflows/tests.yml)
+
 # boost_asio_socket_wrappers
 Simple wrapper classes around common Boost ASIO socket interfaces.
 
